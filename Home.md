@@ -1,3 +1,13 @@
+- why not implement ub_string_view atop nullable_string_view?
+
+- replace current well-behaved ub with a new unexplored UB.
+
+- default-ctor: empty string but faster (requires no call to `traits::length()`). Guarantee that ptr ==0 may be necessary for compiler to do some assumptions
+
+- observing `.data()` is a bad idea: not value semantic
+
+- mention `span` for analogy
+
 ----------------------
 
 http://wiki.edg.com/pub/Wg21jacksonville2018/P0903/d0903r1.pdf
