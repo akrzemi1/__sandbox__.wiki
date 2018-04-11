@@ -10,6 +10,11 @@
 
 ----------------------
 
+
+Making a function strict in what it accepts (even if its domain could be easily extended) helps catch such errors (obviously a question of probabilities, because q may turn out to have a valid value, but still better than before.) 
+
+-----------------
+
 http://wiki.edg.com/pub/Wg21jacksonville2018/P0903/d0903r1.pdf
 
 
