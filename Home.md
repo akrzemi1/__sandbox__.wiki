@@ -8,6 +8,9 @@
 
 - mention `span` for analogy
 
+
+"many people intuitively expect tat passing null ptr will create an empty string"
+
 ----------------------
 
 I am afraid Titus's summary, while clarifying some ancillary issues, entirely misses the central point. The problem is not what a library that takes a nulled string_view does with it, nor what should happen if the caller deliberately passes string_view{}, string_view{0,0}, "", nullptr, or NULL, or some other brand of null pointer, nor in how they should go about it.
