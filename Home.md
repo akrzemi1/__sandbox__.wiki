@@ -12,6 +12,9 @@
 "many people intuitively expect tat passing null ptr will create an empty string"
 
 people want to distinguish in string_view an empty string ad a not-a-string.
+
+if not-a-string is an important distinct state, why is it not reflected in `operator==`
+
 ----------------------
 
   class Buffer { ...
