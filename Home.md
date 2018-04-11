@@ -13,6 +13,18 @@
 
 ----------------------
 
+  class Buffer { ...
+    void write( const string& s );
+    void write( long l );
+  .. };
+
+  buffer.write( 0 );
+
+This crashes, which is good. If it didn't, it would provide /incorrect/ results, which is much worse.
+
+
+-------------------
+
 I am afraid Titus's summary, while clarifying some ancillary issues, entirely misses the central point. The problem is not what a library that takes a nulled string_view does with it, nor what should happen if the caller deliberately passes string_view{}, string_view{0,0}, "", nullptr, or NULL, or some other brand of null pointer, nor in how they should go about it.
 
 *The central point is that, for a large majority of extant C and C++ library APIs that take a char* argument, passing a null pointer value violates a precondition for that function.*
