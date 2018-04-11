@@ -10,6 +10,21 @@
 
 ----------------------
 
+I am afraid Titus's summary, while clarifying some ancillary issues, entirely misses the central point. The problem is not what a library that takes a nulled string_view does with it, nor what should happen if the caller deliberately passes string_view{}, string_view{0,0}, "", nullptr, or NULL, or some other brand of null pointer, nor in how they should go about it.
+
+*The central point is that, for a large majority of extant C and C++ library APIs that take a char* argument, passing a null pointer value violates a precondition for that function.*
+
+For this majority of APIs, passing a null pointer is a 100% reliable indication of a fault in the caller.  By definition, when you are passed that null pointer, it doesn't matter what you do in the library; the state of the program at the point of the call is already known to be big-U undefined, in the worst sense. The only choices you have are (1) conceal the fault and soldier on, hoping nobody notices, or dies, or (2) dump core so the fault can be narrowed from, we can hope, close to where it originated.
+
+It should be clear to all that at the point where the fault is detected, there is no information about where the null value originated. Did unchecked input cause a vector or stack frame overflow? Did the caller flub address arithmetic and zero the wrong thing? Did some other function violate its postcondition by returning a null value? Did the caller fail to check for an error case indicated by a null return value, and just pass the value along? Did the caller mean to call some other function, that would have taken a null pointer to mean something? Was the caller confused about the contract offered by the API? The answer is "maybe", to all of them, or maybe something else. It often takes serious detective work to discover where an errant zero popped up. In all cases, though, that first detection of the fault is the starting point to discover what went wrong.
+
+Is it possible that no one will die, no files will be truncated, no processes will deadlock, and no sensitive data will be exposed, as a consequence of the fault that produced the null pointer? Might the fault be exposed some other way, before any damage happens? Sure. (You might even get rainbows.)
+
+Feelings run strong on this issue because p0903 seeks to define away a key indicator of program faults, just for the sake of a trivial (and dubious) convenience. Those promoting it have demonstrated, again and again, that they have not taken even basic steps to understand what they propose to destroy.
+
+If p0903 were to propose, instead, that the constructor in question, called on a null pointer, would abort and dump core, there might be less resistance. Static analyzers would not be able to flag it as UB, anymore, but it is a peculiar enough way to call abort() that users would welcome a warning, as for a throw in a noexcept function. Optimizers would no longer be able to elide code that directs control flow toward passing a null, as they now can (and certainly sometimes do). And, constructing a string_view would be more expensive, by one precious branch prediction slot and a test-and-branch instruction sequence per conversion site. But, because that change doesn't, in practice, buy us anything over UB, any such costs seem excessive.
+
+---------------
 
 Making a function strict in what it accepts (even if its domain could be easily extended) helps catch such errors (obviously a question of probabilities, because q may turn out to have a valid value, but still better than before.) 
 
