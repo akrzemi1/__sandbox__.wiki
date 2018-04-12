@@ -15,6 +15,8 @@ people want to distinguish in string_view an empty string ad a not-a-string.
 
 if not-a-string is an important distinct state, why is it not reflected in `operator==`
 
+Does a null pointer to an int represent the value zero? If not, what about the difference between integers and null-terminated sequences of characters is different?
+
 ----------------------
 
   class Buffer { ...
