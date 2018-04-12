@@ -29,6 +29,10 @@ This crashes, which is good. If it didn't, it would provide /incorrect/ results,
 
 -------------------
 
+I will add that, in practice, a likely result is a silently wrong answer. For every fopen("", "w+") that reports failure, there is a chdir("") that reports spurious success. (In case it is not clear why chdir's report of success would be spurious: a program that calls chdir EXPECTS something to CHANGE. A result in which nothing changes is overwhelmingly likely to be a mistake, and is also likely to be a readily exploited security hole.)
+
+-------------------
+
 I am afraid Titus's summary, while clarifying some ancillary issues, entirely misses the central point. The problem is not what a library that takes a nulled string_view does with it, nor what should happen if the caller deliberately passes string_view{}, string_view{0,0}, "", nullptr, or NULL, or some other brand of null pointer, nor in how they should go about it.
 
 *The central point is that, for a large majority of extant C and C++ library APIs that take a char* argument, passing a null pointer value violates a precondition for that function.*
