@@ -17,6 +17,8 @@ if not-a-string is an important distinct state, why is it not reflected in `oper
 
 Does a null pointer to an int represent the value zero? If not, what about the difference between integers and null-terminated sequences of characters is different?
 
+we are only talking about sole `const char*` arguments, we are not talking about pointer+size pairs of arguments (like in the other `string_view` constructor or in `char_traits::copy()`).
+
 ----------------------
 
 This argument might be persuasive if (1) string_view were the only type available to you, AND (2) its sole purpose were to help you retrofit old libraries, AND (3) callers had no other way to produce your null value. None of these is within spitting distance of the truth.
