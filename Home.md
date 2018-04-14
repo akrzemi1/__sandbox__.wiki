@@ -20,6 +20,15 @@ Does a null pointer to an int represent the value zero? If not, what about the d
 we are only talking about sole `const char*` arguments, we are not talking about pointer+size pairs of arguments (like in the other `string_view` constructor or in `char_traits::copy()`).
 
 ----------------
+
+incorrectly held beliefs:
+
+1. That `string_view` can store three things:
+  data() == nullptr ==> not-a-string
+  data() != nullptr && size() == 0 ==> empty string
+  size() > 0 ==> string containing at least one character
+
+-----------------
 Analogy to replacing `T*` with either `T&` or `unique_ptr<T>`, or "owner"-"not-owner".
 
 ----------------------
