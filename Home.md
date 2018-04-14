@@ -68,6 +68,9 @@ Feelings run strong on this issue because p0903 seeks to define away a key indic
 If p0903 were to propose, instead, that the constructor in question, called on a null pointer, would abort and dump core, there might be less resistance. Static analyzers would not be able to flag it as UB, anymore, but it is a peculiar enough way to call abort() that users would welcome a warning, as for a throw in a noexcept function. Optimizers would no longer be able to elide code that directs control flow toward passing a null, as they now can (and certainly sometimes do). And, constructing a string_view would be more expensive, by one precious branch prediction slot and a test-and-branch instruction sequence per conversion site. But, because that change doesn't, in practice, buy us anything over UB, any such costs seem excessive.
 
 ---------------
+suggestion: use `optional<string_view>` for Google's case?
+
+-------
 
 Making a function strict in what it accepts (even if its domain could be easily extended) helps catch such errors (obviously a question of probabilities, because q may turn out to have a valid value, but still better than before.) 
 
