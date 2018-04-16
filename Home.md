@@ -19,6 +19,8 @@ Does a null pointer to an int represent the value zero? If not, what about the d
 
 we are only talking about sole `const char*` arguments, we are not talking about pointer+size pairs of arguments (like in the other `string_view` constructor or in `char_traits::copy()`).
 
+`string.find_first_of(nullptr)` -> what do you want to do with it?
+
 ----------------
 
 incorrectly held beliefs:
