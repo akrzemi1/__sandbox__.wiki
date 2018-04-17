@@ -6,6 +6,9 @@ Invariant: `sv.size()` characters, starting at address `sv.data()` represent a s
 Different constructors vary in how we will determine the address, and how we will determine the size. For, `const char *` we will determine the size by iterating through the sequence: not by observing the numeric value of the pointer.
 
 -------------------------
+
+Did the caller know they were passing a null? If it was a literal 0/NULL/nullptr, then maybe we can say yes. Otherwise it is arbitrarily hard to say.
+
 - why not implement ub_string_view atop nullable_string_view?
 
 - replace current well-behaved ub with a new unexplored UB.
