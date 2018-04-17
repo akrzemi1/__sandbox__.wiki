@@ -106,6 +106,8 @@ You do not discuss narrow contracts with clients.
 
 wider precondition: wider postcondition
 
+`puts()` ...
+
 ----------------------
 
 `string_view` also provides the default constructor. For a number of reasons this constructor should not belong to the
