@@ -7,6 +7,25 @@ Different constructors vary in how we will determine the address, and how we wil
 
 --------------------
 
+
+  vector<char> v;
+  string_view{v.data(),v.size()};
+
+but we can also reasonably appeal to the generic range concept and write
+
+  void f(string_view);
+
+  void g(const int *a,const int *b);
+  // more overloads...
+  void g(const char *a,const char *b) {f(string_view{a,b-a});}
+
+  template<class I>
+  void h(I a,I b) {g(a,b);}
+
+As such, it seems imminently dangerous for a generic library routine to distinguish !sv.data() from any other empty string. 
+
+------------------
+
 ISTM that we basically have two views of what string_view should do with a null pointer. IIUC one group wants calling the ctor with a null pointer to always convert it to and empty string and the other group wants it to be UB.
 
 So what about adding a static variable to string view:
