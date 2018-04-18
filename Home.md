@@ -7,6 +7,7 @@ Different constructors vary in how we will determine the address, and how we wil
 
 -------------------------
 
+mention that string(null) is ub and we want to repeat in in string_view
 Did the caller know they were passing a null? If it was a literal 0/NULL/nullptr, then maybe we can say yes. Otherwise it is arbitrarily hard to say.
 
 - why not implement ub_string_view atop nullable_string_view?
