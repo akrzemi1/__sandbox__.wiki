@@ -5,6 +5,17 @@ Invariant: `sv.size()` characters, starting at address `sv.data()` represent a s
 
 Different constructors vary in how we will determine the address, and how we will determine the size. For, `const char *` we will determine the size by iterating through the sequence: not by observing the numeric value of the pointer.
 
+--------------------
+
+ISTM that we basically have two views of what string_view should do with a null pointer. IIUC one group wants calling the ctor with a null pointer to always convert it to and empty string and the other group wants it to be UB.
+
+So what about adding a static variable to string view:
+
+static char*   null_behaviour ; // initialised to either a null pointer or to an empty string.
+
+Now in the relevant ctor when passed a null pointer it uses the value stored in null_behaviour.
+
+-- this is a no-solution
 -------------------------
 
 I disallow nullptr only in 1 constructor: I accept it in other constructors and in the object state.
