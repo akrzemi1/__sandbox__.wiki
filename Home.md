@@ -7,6 +7,13 @@ Different constructors vary in how we will determine the address, and how we wil
 
 --------------------
 
+explain:
+we want non-negative numbers:
+int can contain negative numbers
+unsigned int provides modulo arithmetic
+int with precondition !
+"constriant on vaues"
+--------------
 
   vector<char> v;
   string_view{v.data(),v.size()};
