@@ -204,3 +204,36 @@ For instance, cstdlib++ chooses to throw `std::logic_error` in this case.
 But if parameter is `string_view` with the widened contract in constructor (as proposed in P0903R1), 
 the null pointer is replaced with an arbitrary (zero-sized) valid range, and the bug goes unnoticed: 
 neither statically nor at run-time, potentially causing damage.
+
+### 2.1. Analogy with 0- and 2-argument constructors
+
+Proponents of P0903R1 argue that because the default constructor and the constructor `string_view((const char*)0, 0)` render the same state:
+`sv.data() == nullptr` and `sv.size() == 0`, it would be "more consistent" or "symmetrical" if `string_view((const char*)0)` also rendered the same state.
+
+We believe that speaking about the "symmetry" or "uniformity" of two constructors is illogical. How does one define when two different constructors are "consistent"? Different constructors serve different purposes, expose different signatures, provide different semantics, and it does not makesense to expect the same postconditions of them.
+
+Let's get back to the purpose of `string_view`. It is supposed to be a replacement (type-safe, type-erased, requiring no memory allocation), primarily in function arguments, for three different ways of passing strings for reading in C++ and (by inheritance) in C:
+
+1. As type `std::string` or a const reference to one.
+2. As a pointer to NTBS (Null-terminated Byte String).
+3. As a `char` array denoted the pointer to its beginning and its size.
+
+The constructor taking a pointer `p` and a size `s` has a purpose: it is an interface for constructing a view to a string form anything that provides "counted range" interface: a pointer to the beginning of the sequence and the sequence size. This implies the precondition: `[p, p + s)` must be a valid range. You cannot just pass an arbitrary pointer and an arbitrary number. It does allow initialization `string_view((const char*)0, 0)`, but not as a "singular" value representing not-a-range, but because some containers representing valid ranges really encode the state as two zeros:
+
+```c++
+std::vector<char> v {};
+
+assert (v.data() == nullptr); // on some implementations
+assert (v.size() == 0);
+```
+
+`string_view` also provides the default constructor. Its purpose is to mimic the behavior or `std::string` which default constructs to a 0-sized range of characters. Analogously, `std::string_view` default-constructs to a zero-sized range of characters not associated with any object. *Not* in order to be consistent with `string_view{nullptr, 0}` but in order to be consistent with the interface of `std::string`.
+
+The converting constructor taking `const char*` has a purpose: provide the *C interface for strings*. After all, `string_view` was created to provide one interface replacing both C++-style `std::string`s and C-style `const char*`. The C interface for strings is not just type `const char*` alone, but also the semantics characteristic of C-style strings, which are:
+- UB if pointer is null,
+- UB if pointer points to invalid memory
+- UB if there is no character `'\0'` in the pointed to sequence.
+
+Given its purpose, it is expected that this constructor also provides semantics of the C interface for strings. That is, the length of the string is determined by inspecting the pointed to array of charactes (and looking for a `'\0'`). If there is no array, the size cannot be determined.
+
+That the constructor intended for handling C-style strings preserves both the type and the semantics of the C interface for strings seems to us more important than providing "consistency" with other constructors that were designed to handle different interfaces. What we find important is the consistency with the intended purpose for the constructor.
