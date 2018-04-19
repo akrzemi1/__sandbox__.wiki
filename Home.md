@@ -13,6 +13,28 @@ int can contain negative numbers
 unsigned int provides modulo arithmetic
 int with precondition !
 "constriant on vaues"
+
+
+--------------------
+
+suggestion for Google:
+
+struct protective_string_view_input
+{
+  const char * _data;
+  size_t _size;
+
+  protective_string_view_input();
+  protective_string_view_input(const char *);
+  protective_string_view_input(string_view);
+
+  operator string_view()  const;
+};
+
+T f(protective_string_view_input sv)
+{
+  return _f(sv);
+}
 --------------
 
   vector<char> v;
