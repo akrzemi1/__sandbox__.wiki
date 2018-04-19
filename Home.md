@@ -7,6 +7,9 @@ Different constructors vary in how we will determine the address, and how we wil
 
 --------------------
 
+
+you can only tell three states when you know `string__view` was constructed from `const char *`
+-------------------
 explain:
 we want non-negative numbers:
 int can contain negative numbers
@@ -174,3 +177,30 @@ wider precondition: wider postcondition
 
 `string_view` also provides the default constructor. For a number of reasons this constructor should not belong to the
 interface of `string_view`: it does not create an object that refers to an existing string. What would be the point of declaring a function that requires a string as argument and then calling it with no string? It would still be auseful type without the default constructor. But `string_view` can be used in contexts other than function arguments, and some contexts require a two-phase initialization (first default-construct, next assign the proper value), such as `map[key] = val` in STL `map`s. In those cases the value set by the default constructor is irrelevant as long as it can be safely overwritten, because no-one will read it before it is set again in the second phase of the initialization. So, some valid value just has to be chosen, and "all zeros" makes sense -- this is the only valid (0-size) range that can be constructed without an address to any particular object.
+
+--------------------
+
+This can be illustrated with an example. The following code is supposed to open the indicated file, 
+interpret its contents as names, find the best matching name, and finally do something with it:
+
+```c++
+const char * fileName = "contents.txt";
+const char * foundName = 0; // will be assigned to later
+Names names = parse_file(foundName);
+foundName = find(names);
+// ...
+```
+
+There is a bug in this piece of code: pointer `fileName` was supposed to be passed to funciton `parse_file`,
+but a different one with a similar name was passed instead. Type-system-wise it is a valid C++ program. 
+
+Whether the bug is detected by tools depends on the type of parameter in `parse_file` and whether this type's converting constructor from `const char *` has a narrow or wide contract.
+
+If the parameter type is `const char *`, this is a null-pointer-dereference type of UB, easily recognized by the tools, and clang's static analyzer issues a warning in this case.
+
+If the parameter type is `std::string`, this is an UB in library and the vendor is allowed to inject arbitrary code in this path.
+For instance, cstdlib++ chooses to throw `std::logic_error` in this case.
+
+But if parameter is `string_view` with the widened contract in constructor (as proposed in P0903R1), 
+the null pointer is replaced with an arbitrary (zero-sized) valid range, and the bug goes unnoticed: 
+neither statically nor at run-time, potentially causing damage.
