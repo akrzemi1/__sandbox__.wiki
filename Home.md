@@ -175,6 +175,45 @@ wider precondition: wider postcondition
 
 ----------------------
 
+```c++
+BEFORE:
+// caller:
+    can_compress_ = CheckCompressionType(
+        input_headers().GetHeader("User-agent"),
+        input_headers().GetHeader("Accept-encoding"),
+        output_headers().GetHeader("Content-type"));
+
+// callee:
+bool CheckCompressionType(const char *agent,
+                          const char *encoding,
+                          const char *content_type) {
+  if (use_permissive_policy) {
+    return SafeToCompressForBlacklist(user_agent, accept_encoding,
+                                      content_type);
+  }
+  return SafeToCompressForWhitelist(user_agent, accept_encoding,
+                                    content_type);
+}
+
+bool SafeToCompressForWhitelist(const char *user_agent,
+                                const char *accept_encoding,
+                                const char *content_type) const {
+  // If they don't let us know the 3 things we need, we bail
+  if (!user_agent || !accept_encoding || !content_type) return false;
+
+  if (!strprefix(accept_encoding, "gzip") &&     // starts with "gzip"
+      !strstr(accept_encoding, " gzip") &&       // gzip is a word
+      !strstr(accept_encoding, ",gzip")) {
+    return false;
+  }
+
+  // more logic
+  return true;
+}
+```
+
+-------------
+
 `string_view` also provides the default constructor. For a number of reasons this constructor should not belong to the
 interface of `string_view`: it does not create an object that refers to an existing string. What would be the point of declaring a function that requires a string as argument and then calling it with no string? It would still be auseful type without the default constructor. But `string_view` can be used in contexts other than function arguments, and some contexts require a two-phase initialization (first default-construct, next assign the proper value), such as `map[key] = val` in STL `map`s. In those cases the value set by the default constructor is irrelevant as long as it can be safely overwritten, because no-one will read it before it is set again in the second phase of the initialization. So, some valid value just has to be chosen, and "all zeros" makes sense -- this is the only valid (0-size) range that can be constructed without an address to any particular object.
 
