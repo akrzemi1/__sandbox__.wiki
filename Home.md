@@ -276,3 +276,26 @@ The converting constructor taking `const char*` has a purpose: provide the *C in
 Given its purpose, it is expected that this constructor also provides semantics of the C interface for strings. That is, the length of the string is determined by inspecting the pointed to array of charactes (and looking for a `'\0'`). If there is no array, the size cannot be determined.
 
 That the constructor intended for handling C-style strings preserves both the type and the semantics of the C interface for strings seems to us more important than providing "consistency" with other constructors that were designed to handle different interfaces. What we find important is the consistency with the intended purpose for the constructor.
+
+```c++
+bool fun(const char * filename, int other_data)
+// filename can be null (no file provided by user)
+{
+  if (file_verification_required)
+    if (!is_file_acceptable(filename))
+      return false;;
+    
+  // ...  
+}
+
+bool is_file_acceptable(const char * filename)
+// filename can be null (no file provided by user)
+{
+  if (filename == nullptr) return false; // not defensive
+  
+  chat prefix [BIG_MAGIC_NUMBER];
+  const char * dot = std::find(filename, filename + std::strlen(filename), '.');
+  std::strncpy(prefix, filaname, std::distance(filename, dot));
+  return is_prefix_refistered(prefix);
+}
+```
