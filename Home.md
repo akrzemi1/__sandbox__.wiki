@@ -7,8 +7,11 @@ Different constructors vary in how we will determine the address, and how we wil
 
 --------------------
 
+Gained: no need for defensive checks
+
 
 you can only tell three states when you know `string__view` was constructed from `const char *`
+
 -------------------
 explain:
 we want non-negative numbers:
