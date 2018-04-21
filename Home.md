@@ -7,6 +7,43 @@ Different constructors vary in how we will determine the address, and how we wil
 
 --------------------
 
+0. Pytanie, a jezeli mam:
+char const* p = "a";
+std::string_view sv(p, 0);
+To to jest zero-sized czy not-a-string?
+
+1.1. takes inot accounts -> takes into accounts
+
+2.4 Any value, including zero-sized string, can be represented by null-terminated byte sequence that the pointer need to point to.
+Nie rozumiem tego zdania. Dla mnie ono znaczy: dowolna wartosc [stringa], w tym pusty, mozna zareprezentowac
+
+4. . This will make the type not refular: f -> . This will make the type not regular: f.
+Tutaj dodadatkowo to nie type bylby nierguralny, tylko funkcje uzywajaca data() zeby miec inne zachowanie.
+
+4. "The not-a-string state is never expected to occur, but if it occurs it is treated as a bug in the program and functions that otain it should immediately stop execution, e.g. by calling std::terminate(), trowing an exception, or performing a comparable avasive action."
+Rozumiem, ze ten case jest wspierany przez bierzaca defninicje, nie po wprowadzeniu zmiany proponowanej przez dokument. Chwle mi zajelo zrozumienie tego, bo non stop myslalem, ze ten przypadek jest wspierany przy zdefiniowanu string_view(nullptr).
+Przydaloby sie to jakos podkreslic, ktora interpretacja gdzie pasuje.
+
+6.1. But we definately do not want them inour source code. -> But we definately do not want them in our source code.
+
+8.1. The additional benefit is tat your interfaces will clearly indicate f -> The additional benefit is that your interfaces will clearly indicate f
+
+8.1 Tutaj jest zonk z 5 opcja, tym przeciazeniem. Bo o ile z jedno argumentowym to dziala ladnie, to tutaj to jest bardzo bug-prone. Popatrz:
+Mialem:
+SafeToCompressForWhitelist(p1, p2, p3)
+Gdzie, pN to sa char const* ktore moze byc nullem.
+Teraz ktos zrobil:
+SafeToCompressForWhitelist(s1, p2, p3)
+Gdzie s1 to string_view albo string (wazne ze nie wskaznik). Moim jedynym kandydatem jest teraz wersja ze string_view. Ale ona ma UB dla p2 i p3. Wiec to chyba nie jest dobra opcja.
+
+Nie wiem czy wywalic w ogole, czy zatrzymac dla 1 argumentowych. Bo robienie 8 overloadow troche mija sie z celem.
+
+8.1. What can be offered to programmers that want null pointers passed to string_view to remain UB? -> To powino byc 8.2
+and ro not use std::string_view  -> and do not
+Jak napisac taki zeby sanitizer rozpoznawal?
+
+===========================
+
 Gained: no need for defensive checks
 
 
