@@ -5,8 +5,8 @@ Invariant: `sv.size()` characters, starting at address `sv.data()` represent a s
 
 Different constructors vary in how we will determine the address, and how we will determine the size. For, `const char *` we will determine the size by iterating through the sequence: not by observing the numeric value of the pointer.
 
---------------------
 
+-----------------
 
 
 4. "The not-a-string state is never expected to occur, but if it occurs it is treated as a bug in the program and functions that otain it should immediately stop execution, e.g. by calling std::terminate(), trowing an exception, or performing a comparable avasive action."
