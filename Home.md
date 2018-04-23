@@ -18,10 +18,6 @@ Przydaloby sie to jakos podkreslic, ktora interpretacja gdzie pasuje.
 
 
 
-### 6.5. No need for defensive checks or preconditions
-
-If `std::string_view` is changed as per P0903R1 then in each function taking `std::string_view` a concious decision deeds to be made, what the function should do if it receives not-a-string value.
-
 
 ==========================
 
@@ -74,17 +70,6 @@ but we can also reasonably appeal to the generic range concept and write
 
 As such, it seems imminently dangerous for a generic library routine to distinguish !sv.data() from any other empty string. 
 
-------------------
-
-ISTM that we basically have two views of what string_view should do with a null pointer. IIUC one group wants calling the ctor with a null pointer to always convert it to and empty string and the other group wants it to be UB.
-
-So what about adding a static variable to string view:
-
-static char*   null_behaviour ; // initialised to either a null pointer or to an empty string.
-
-Now in the relevant ctor when passed a null pointer it uses the value stored in null_behaviour.
-
--- this is a no-solution
 -------------------------
 
 I disallow nullptr only in 1 constructor: I accept it in other constructors and in the object state.
@@ -98,22 +83,15 @@ Did the caller know they were passing a null? If it was a literal 0/NULL/nullptr
 
 - default-ctor: empty string but faster (requires no call to `traits::length()`). Guarantee that ptr ==0 may be necessary for compiler to do some assumptions
 
-- observing `.data()` is a bad idea: not value semantic
 
 - mention `span` for analogy
 
 
 "many people intuitively expect tat passing null ptr will create an empty string"
 
-people want to distinguish in string_view an empty string ad a not-a-string.
-
-if not-a-string is an important distinct state, why is it not reflected in `operator==`
 
 Does a null pointer to an int represent the value zero? If not, what about the difference between integers and null-terminated sequences of characters is different?
 
-we are only talking about sole `const char*` arguments, we are not talking about pointer+size pairs of arguments (like in the other `string_view` constructor or in `char_traits::copy()`).
-
-`string.find_first_of(nullptr)` -> what do you want to do with it?
 
 ----------------
 
