@@ -42,7 +42,12 @@ Nie wiem czy wywalic w ogole, czy zatrzymac dla 1 argumentowych. Bo robienie 8 o
 and ro not use std::string_view  -> and do not
 Jak napisac taki zeby sanitizer rozpoznawal?
 
-===========================
+### 6.5. No need for defensive checks or preconditions
+
+If `std::string_view` is changed as per P0903R1 then in each function taking `std::string_view` a concious decision deeds to be made, what the function should do if it receives not-a-string value.
+
+
+==========================
 
 Gained: no need for defensive checks
 
