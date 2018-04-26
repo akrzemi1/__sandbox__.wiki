@@ -1,9 +1,4 @@
-What is `string_view`
----------------------------
-
-Invariant: `sv.size()` characters, starting at address `sv.data()` represent a string and can be safely read. In particular, `{nullptr, 0}` represents 0-lenght data, reading which does not require a dereference of the null pointer.
-
-Different constructors vary in how we will determine the address, and how we will determine the size. For, `const char *` we will determine the size by iterating through the sequence: not by observing the numeric value of the pointer.
+https://www.browserling.com/tools/markdown-to-html
 
 
 -----------------
