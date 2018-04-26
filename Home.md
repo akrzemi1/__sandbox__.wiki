@@ -1,6 +1,25 @@
 https://www.browserling.com/tools/markdown-to-html
 
+-------------
 
+
+For instance, the following is an example of a standard-conformant impelemntation of `std::string_view`'s converting constructor that allows to control if passing `nullptr` should trap both at compile-time and run-time or if it should render `{nullptr, 0}`:
+
+```c++
+#infdef _CPP_LIB_ENFORCE_HARD_UB
+  constexpr basic_string_view(const _CharT* __str)
+  : _len{__str == nullptr ? 0 : traits_type::length(__str)},
+    _str{__str}
+  { }
+#else
+  constexpr basic_string_view(const _CharT* __str)
+  : _len{traits_type::length(__str)},
+    _str{__str}
+  { }
+#endif
+```
+
+The programmer may (if he wishes) define macro `_CPP_LIB_ENFORCE_HARD_UB` to alter the definition. This impleme is Standard-conforming only because passing null pointer to the constructor is specified as undefined behavior in the Standard.
 -----------------
 
 
